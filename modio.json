@@ -1,16 +1,28 @@
 {
- "updated": "2026-12-20T16:00:09Z",
+ "updated": "2026-12-20T20:47:16Z",
  "mods": {
   "hyper-mode": {
    "name": "Hyper Mode",
    "history": [
     {
      "d": "2026-12-20",
-     "n": 15531
+     "n": 15598
     }
    ],
-   "downloads": 15531,
-   "today": 255
+   "downloads": 15598,
+   "today": 265,
+   "source": "mod.io"
+  },
+  "crane-true-vision": {
+   "name": "Crane's True Vision",
+   "history": [
+    {
+     "d": "2026-12-20",
+     "n": 1032
+    }
+   ],
+   "source": "Nexus Mods",
+   "downloads": 1032
   }
  }
 }
