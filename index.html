@@ -49,26 +49,18 @@ h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--m
 .stats div{background:var(--bg);padding:16px}
 .stats strong{display:block;font:700 30px var(--hd);color:var(--g)}
 .stats span{font-size:12px;color:var(--mu)}
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+
 .mod{border:1px solid var(--ln);background:var(--bg2);padding:26px;border-radius:var(--r);border-inline-start:4px solid var(--g)}
 .mod:nth-child(2){border-inline-start-color:var(--a)}
 .mod h3{font-size:28px;margin-bottom:10px}
 .gm{color:var(--mu);font-size:14px;margin-bottom:10px}
 .vb{display:inline-block;margin-top:18px;padding:9px 18px;border:1px solid var(--g);border-radius:var(--r);text-decoration:none;font-weight:700;font-size:14px}.vb:hover{background:var(--g);color:#000}
-.th{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:var(--r);margin-bottom:18px;border:1px solid var(--ln)}
+.th{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r);margin:0;border:1px solid var(--ln)}
 .live{margin-top:16px;padding:10px 12px;border:1px dashed var(--ln);font-size:13px;color:var(--mu)}
 .live b{color:var(--g);font:700 22px var(--hd);margin-inline-end:8px}
 .live svg{display:block;width:100%;height:34px;margin-top:8px}
-.gifb{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit}
-.gifb .th{margin-bottom:0}
-.pl{position:absolute;top:10px;inset-inline-start:10px;padding:5px 11px;background:rgba(4,16,20,.88);border:1px solid var(--g);color:var(--g);font:700 12px var(--mo);letter-spacing:.12em;border-radius:var(--r)}
-.gifb.on .pl{display:none}
-.chev{display:inline-block;animation:nudge 1s ease-in-out infinite}
 [dir=rtl]{--dir:-1}
 @keyframes nudge{50%{transform:translateX(calc(5px * var(--dir,1)))}}
-.gifb .cap{display:none;position:absolute;inset-inline-start:8px;bottom:8px;padding:3px 8px;background:rgba(4,16,20,.35);color:rgba(255,255,255,.72);font:11px/1.3 var(--mo);border-radius:var(--r);pointer-events:none;max-width:calc(100% - 16px);text-align:start}
-.gifb.on .cap{display:block}
-.gifb{margin-bottom:18px}
 .tag{display:inline-block;padding:3px 10px;border:1px dashed var(--a);color:var(--a);font:700 11px var(--mo);letter-spacing:.14em;margin-bottom:10px}
 .mod.soon{border-inline-start-color:var(--mu)}
 .vb::after{content:" \00bb";display:inline-block;animation:nudge 1.2s ease-in-out infinite}
@@ -83,6 +75,29 @@ h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--m
 .live-h i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:bl 1.2s steps(2) infinite}
 .live-u{margin-top:8px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.dn i{opacity:1}}
+.mods{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.mod{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mm.one{grid-template-columns:1fr}
+.gt{position:relative;margin:0;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#000}
+.gt img{display:block;width:100%;height:100%;object-fit:cover}
+.gt .cap{position:absolute;inset-inline-start:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 7px;background:rgba(4,16,20,.35);color:rgba(255,255,255,.72);font:10px/1.3 var(--mo);border-radius:var(--r)}
+.chev{display:inline-block}
+@media(min-width:900px){.mod{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.mod.soon{grid-template-columns:minmax(0,.6fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.gt{display:none}.mm{grid-template-columns:1fr}}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tool{position:relative;display:block;min-height:220px;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:var(--bg2);color:var(--tx);text-decoration:none}
+.tool .tp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;transition:opacity .3s,transform .4s}
+.tool.w .tp{object-fit:contain;background:#fff;padding:22px 22px 70px}
+.tool .tb{position:absolute;inset:auto 0 0 0;display:block;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(4,16,20,.96) 55%)}
+.tool b{display:block;font:700 18px var(--hd);color:var(--g)}
+.tool .td{display:block;max-height:0;opacity:0;overflow:hidden;font-size:13px;transition:max-height .3s,opacity .3s}
+.tool .go{display:block;margin-top:6px;font:700 11px var(--mo);letter-spacing:.14em;color:var(--a)}
+.tool:hover,.tool:focus-visible{border-color:var(--g)}
+.tool:hover .tp,.tool:focus-visible .tp{opacity:1;transform:scale(1.04)}
+.tool:hover .td,.tool:focus-visible .td{max-height:90px;opacity:1}
+@media(hover:none){.tool .tp{opacity:1}.tool .td{max-height:90px;opacity:1}}
+@media(prefers-reduced-motion:reduce){.tool .tp,.tool .td{transition:none}}
 .mod code{display:block;margin-top:16px;padding:10px 12px;background:#020a0d;border:1px dashed var(--ln);font-size:13px;color:var(--mu)}
 .mod code em{color:var(--a);font-style:normal}
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}
@@ -90,9 +105,7 @@ h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--m
 .box h3{font-size:20px;margin-bottom:10px}
 .box.y h3{color:var(--g)}.box.n h3{color:var(--a)}
 .box li{margin:6px 0 6px 18px}[dir=rtl] .box li{margin:6px 18px 6px 0}
-.tools{display:flex;flex-wrap:wrap;gap:12px}
-.tl-b{background:none;color:var(--tx);border:1px solid var(--g);padding:9px 16px;border-radius:var(--r);font:14px var(--mo);cursor:pointer}.tl-b:hover{background:var(--g);color:#000}
-#tdlg{max-width:min(92vw,520px)}#tdlg .pv{background:#fff;border-radius:var(--r);padding:10px;margin-bottom:12px}#tdlg img{max-height:230px;object-fit:contain}#tdlg h3{font-size:22px;margin-bottom:8px}#tdlg p{text-align:start;margin:0 0 16px}#tdlg .row{display:flex;gap:10px;flex-wrap:wrap}#tdlg a,#tdlg button{margin:0;padding:9px 18px;font:700 14px var(--mo);border-radius:var(--r);text-decoration:none;cursor:pointer}#tdlg a{background:var(--g);color:#000}#tdlg button{background:none;color:var(--tx);border:1px solid var(--ln)}
+
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .filters button{background:none;color:var(--tx);border:1px solid var(--ln);padding:7px 14px;border-radius:var(--r);font:14px var(--mo);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--g);color:#000;border-color:var(--g)}
@@ -164,26 +177,29 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <section id="mods">
 <h2 data-ar="تعديلاتي">My mods</h2>
 <div class="mods">
-<article class="mod"><button type="button" class="gifb" data-gif="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGJ2aWthbHFlNGRnaGJvdzE5amsxd3M4cTBzMDg0M3A5OHF5Yzk4dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/cVAcD8l1zWYJ0QaDDm/giphy.gif" aria-pressed="false" aria-label="Play or stop the game clip"><img class="th" src="hyper-mode.jpg" alt="Hyper Mode thumbnail" width="1000" height="470"><span class="pl"><span class="chev" aria-hidden="true">&raquo;</span> <span data-ar="اضغط للتشغيل">CLICK TO PLAY</span></span><span class="cap" data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل">Illustrative game clip, not a recording of the mod</span></button><h3>Hyper Mode</h3>
+<article class="mod"><div class="mm"><img class="th" src="hyper-mode.jpg" alt="Hyper Mode thumbnail" width="1000" height="625"><figure class="gt"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGJ2aWthbHFlNGRnaGJvdzE5amsxd3M4cTBzMDg0M3A5OHF5Yzk4dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/cVAcD8l1zWYJ0QaDDm/giphy.gif" alt="Illustrative game clip" loading="lazy" onerror="this.parentNode.hidden=true;this.parentNode.parentNode.classList.add('one')"><figcaption class="cap" data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل">Illustrative game clip, not a recording of the mod</figcaption></figure></div>
+<div class="mi"><h3>Hyper Mode</h3>
 <p class="gm" data-ar="اللعبة: Dying Light 2 Stay Human، على mod.io">Game: Dying Light 2 Stay Human, on mod.io</p>
 <p data-ar="يجعل كل شيء مبالغاً فيه، وتصبح قوة الاصطدام أكبر بكثير.">Makes everything exaggerated, with much more powerful impact forces.</p>
 <div class="live" data-mod="hyper-mode" hidden></div>
-<a class="vb" href="https://mod.io/g/dying-light-2/m/hyper-mode" target="_blank" rel="noopener noreferrer" data-ar="عرض على mod.io">View on mod.io</a></article>
-<article class="mod"><button type="button" class="gifb" data-gif="https://media1.tenor.com/m/Q4ejXg7mAfYAAAAC/the-beast-dying-light.gif" aria-pressed="false" aria-label="Play or stop the game clip"><img class="th" src="beast-vision.jpg" alt="Dying Light: The Beast thumbnail" width="1000" height="563"><span class="pl"><span class="chev" aria-hidden="true">&raquo;</span> <span data-ar="اضغط للتشغيل">CLICK TO PLAY</span></span><span class="cap" data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل">Illustrative game clip, not a recording of the mod</span></button><h3>Crane's True Vision</h3>
+<a class="vb" href="https://mod.io/g/dying-light-2/m/hyper-mode" target="_blank" rel="noopener noreferrer" data-ar="عرض على mod.io">View on mod.io</a></div></article>
+<article class="mod"><div class="mm"><img class="th" src="beast-vision.jpg" alt="Dying Light: The Beast thumbnail" width="1000" height="625"><figure class="gt"><img src="https://media1.tenor.com/m/Q4ejXg7mAfYAAAAC/the-beast-dying-light.gif" alt="Illustrative game clip" loading="lazy" onerror="this.parentNode.hidden=true;this.parentNode.parentNode.classList.add('one')"><figcaption class="cap" data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل">Illustrative game clip, not a recording of the mod</figcaption></figure></div>
+<div class="mi"><h3>Crane's True Vision</h3>
 <p class="gm" data-ar="اللعبة: Dying Light: The Beast، على Nexus Mods">Game: Dying Light: The Beast, on Nexus Mods</p>
 <p data-ar="يزيل فلتر الأبيض والأسود خلال وضع الوحش (Beast Mode)">Removes the Black &amp; White Filter during Beast Mode</p>
-<a class="vb" href="https://www.nexusmods.com/dyinglightthebeast/mods/780" target="_blank" rel="noopener noreferrer" data-ar="عرض على Nexus Mods">View on Nexus Mods</a></article>
-<article class="mod soon"><img class="th" src="enhanced-ragdolls.jpg" alt="Enhanced Ragdolls, an upcoming mod" width="1000" height="470" loading="lazy"><h3>Enhanced Ragdolls</h3>
+<a class="vb" href="https://www.nexusmods.com/dyinglightthebeast/mods/780" target="_blank" rel="noopener noreferrer" data-ar="عرض على Nexus Mods">View on Nexus Mods</a></div></article>
+<article class="mod soon"><div class="mm one"><img class="th" src="enhanced-ragdolls.jpg" alt="Enhanced Ragdolls, an upcoming mod" loading="lazy" width="1000" height="625"></div>
+<div class="mi"><h3>Enhanced Ragdolls</h3>
 <p class="tag" data-ar="قادم قريباً">UPCOMING</p>
-<p data-ar="قريباً.">Coming soon.</p></article>
+<p data-ar="يطوّر فيزياء الراغدول لتصبح أكثر واقعية وأكثر تأثيراً.">It enhances the physics ragdolls to be more realistic and more impactful.</p></div></article>
 </div>
 <div class="split">
 <div class="box y"><h3 data-ar="ما صنعته أنا">What I made</h3><ul><li data-ar="فكرة كل تعديل وتصميمه">The idea and design of each mod</li><li data-ar="تغييرات ملفات المتغيرات التي تنتج السلوك الجديد">The variable-file changes that create the new behaviour</li><li data-ar="نشر التعديلات على mod.io وNexus Mods">Publishing the mods on mod.io and Nexus Mods</li></ul></div>
 </div>
 <h3 style="margin:38px 0 14px;font-size:22px" data-ar="أدواتي">My toolkit</h3>
 <div class="tools">
-<button type="button" class="tl-b" data-u="https://notepad-plus-plus.org/" data-i="https://notepad-plus-plus.org/assets/images/notepad4ever.png" data-t="Notepad++" data-d="A free source code editor and Notepad replacement for Windows." data-da="محرر شيفرات مجاني وبديل لبرنامج المفكرة على نظام ويندوز.">Notepad++</button>
-<button type="button" class="tl-b" data-u="https://store.steampowered.com/app/2217480/Dying_Light_2_Stay_Human_Developer_Tools/" data-i="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2217480/header.jpg" data-t="Dying Light 2 Stay Human: Developer Tools" data-d="Tools for modding Dying Light 2 Stay Human, available on Steam." data-da="أدوات لتعديل Dying Light 2 Stay Human، متاحة على Steam." data-ar="أدوات المطوّر في Dying Light 2">Dying Light 2 Developer Tools</button>
+<a class="tool w" href="https://notepad-plus-plus.org/" target="_blank" rel="noopener noreferrer"><img class="tp" src="https://notepad-plus-plus.org/assets/images/notepad4ever.png" alt="" loading="lazy" onerror="this.hidden=true"><span class="tb"><b>Notepad++</b><span class="td" data-ar="محرر شيفرات مجاني وبديل لبرنامج المفكرة على ويندوز.">A free source code editor and Notepad replacement for Windows.</span><span class="go" data-ar="زيارة الموقع &raquo;">VISIT WEBSITE &raquo;</span></span></a>
+<a class="tool" href="https://store.steampowered.com/app/2217480/Dying_Light_2_Stay_Human_Developer_Tools/" target="_blank" rel="noopener noreferrer"><img class="tp" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2217480/header.jpg" alt="" loading="lazy" onerror="this.hidden=true"><span class="tb"><b data-ar="أدوات المطوّر في Dying Light 2">Dying Light 2 Developer Tools</b><span class="td" data-ar="أدوات لتعديل Dying Light 2 Stay Human، متاحة على Steam.">Tools for modding Dying Light 2 Stay Human, available on Steam.</span><span class="go" data-ar="زيارة الموقع &raquo;">VISIT WEBSITE &raquo;</span></span></a>
 </div>
 </section>
 
@@ -212,7 +228,6 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 
 <dialog id="dlg" aria-label="Certificate"><img id="dimg" alt=""><p id="dcap"></p><button type="button" id="dx" data-ar="إغلاق">Close</button></dialog>
 
-<dialog id="tdlg" aria-labelledby="tt"><div class="pv"><img id="ti" alt=""></div><h3 id="tt"></h3><p id="td"></p><div class="row"><a id="tu" target="_blank" rel="noopener noreferrer" data-ar="فتح الموقع">Open website</a><button type="button" id="tx" data-ar="إغلاق">Close</button></div></dialog>
 <script>
 const C=[
 ["isa","Academic","ISA Outstanding Achievement Award: Mathematical, Reading and Scientific Literacy","جائزة الإنجاز المتميز في اختبار ISA: الثقافة الرياضية والقرائية والعلمية"],
@@ -269,14 +284,8 @@ function build(){
   grid.appendChild(b)});
 }
 $("#dx").onclick=()=>dlg.close();
-document.querySelectorAll(".gifb").forEach(g=>{
- const im=g.querySelector("img"),still=im.src;
- const off=()=>{im.onerror=null;im.src=still;g.setAttribute("aria-pressed","false");g.classList.remove("on")};
- g.onclick=()=>{if(g.classList.contains("on"))return off();
-  im.onerror=off;im.src=g.dataset.gif;g.setAttribute("aria-pressed","true");g.classList.add("on")}});
-const td=$("#tdlg");
-document.querySelectorAll(".tl-b").forEach(b=>b.onclick=()=>{const d=b.dataset;$("#ti").parentNode.hidden=false;$("#ti").onerror=function(){this.parentNode.hidden=true};$("#ti").src=d.i;$("#ti").alt="";$("#tt").textContent=d.t;$("#td").textContent=ar?d.da:d.d;$("#tu").href=d.u;td.showModal()});
-$("#tx").onclick=()=>td.close();td.addEventListener("click",e=>{if(e.target===td)td.close()});
+
+
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 const T={en:["ls mods/","Hyper Mode/   Crane's True Vision/","cat toolkit.txt","Notepad++, Dying Light 2 developer tools"],
 ar:["ls mods/","Hyper Mode/   Crane's True Vision/","cat toolkit.txt","Notepad++ وأدوات المطوّر في Dying Light 2"]};
