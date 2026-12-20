@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akram Emad Shweikeh | Game Modder</title>
+<meta name="description" content="Portfolio of Akram Emad Shweikeh: Dying Light 2 and Dying Light: The Beast mods, certificates and volunteering.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#041014">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23041014'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%2339ffb0' font-family='monospace'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#041014;--bg2:#08191f;--ln:#17363f;--tx:#d6efe6;--mu:#7fa398;--g:#39ffb0;--a:#ffb020;--r:4px;
+--hd:"Space Grotesk","Cairo",system-ui,sans-serif;--mo:"JetBrains Mono","Cairo",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:16px/1.7 var(--mo);overflow-x:hidden}
+[dir=rtl] body{font-family:"Cairo",var(--mo)}
+a{color:var(--g)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.skip{position:absolute;left:0;top:0;transform:translateY(-200%);background:var(--g);color:#000;padding:8px 14px;z-index:99}.skip:focus{transform:none}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22;pointer-events:none}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px 5vw;background:rgba(4,16,20,.92);border-bottom:1px solid var(--ln);backdrop-filter:blur(8px)}
+nav .logo{font:700 18px var(--mo);color:var(--g);text-decoration:none;margin-inline-end:auto}
+nav a{color:var(--tx);text-decoration:none;font-size:14px}nav a:hover{color:var(--g)}
+nav .lk{display:flex;gap:18px}
+#lang{background:none;border:1px solid var(--g);color:var(--g);font:700 13px var(--mo);padding:5px 12px;border-radius:var(--r);cursor:pointer}
+#lang:hover{background:var(--g);color:#000}
+main,footer{position:relative;z-index:1}
+section{padding:90px 5vw;max-width:1180px;margin:auto}
+h1,h2,h3{font-family:var(--hd);line-height:1.1}
+h2{font-size:clamp(28px,4.5vw,46px);margin-bottom:34px}
+h2::before{content:"> ";color:var(--g);font-family:var(--mo)}
+[dir=rtl] h2::before{content:"< "}
+p{max-width:68ch}
+.hero{grid-template-columns:minmax(0,1fr);min-height:calc(100vh - 60px);display:grid;align-content:center;gap:34px}
+h1{overflow-wrap:anywhere;font-size:clamp(36px,8vw,92px);letter-spacing:-.02em}
+h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--mu);margin-top:14px;letter-spacing:0}
+.term{background:var(--bg2);border:1px solid var(--ln);border-radius:8px;max-width:720px;box-shadow:0 0 40px rgba(57,255,176,.08)}
+.tb{display:flex;gap:7px;padding:10px 14px;border-bottom:1px solid var(--ln)}
+.tb i{width:11px;height:11px;border-radius:50%;background:var(--ln)}.tb i:first-child{background:var(--a)}.tb i:nth-child(2){background:var(--g)}
+.tb b{margin-inline-start:auto;font-size:12px;color:var(--mu);font-weight:400}
+#tout{padding:16px 18px;min-height:176px;font-size:14px;white-space:pre-wrap;direction:ltr;text-align:left}
+#tout .p{color:var(--g)}#tout .o{color:var(--tx)}
+.cur{display:inline-block;width:9px;height:17px;background:var(--g);vertical-align:-3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);max-width:720px}
+.stats div{background:var(--bg);padding:16px}
+.stats strong{display:block;font:700 30px var(--hd);color:var(--g)}
+.stats span{font-size:12px;color:var(--mu)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.mod{border:1px solid var(--ln);background:var(--bg2);padding:26px;border-radius:var(--r);border-inline-start:4px solid var(--g)}
+.mod:nth-child(2){border-inline-start-color:var(--a)}
+.mod h3{font-size:28px;margin-bottom:10px}
+.gm{color:var(--mu);font-size:14px;margin-bottom:10px}
+.vb{display:inline-block;margin-top:18px;padding:9px 18px;border:1px solid var(--g);border-radius:var(--r);text-decoration:none;font-weight:700;font-size:14px}.vb:hover{background:var(--g);color:#000}
+.mod code{display:block;margin-top:16px;padding:10px 12px;background:#020a0d;border:1px dashed var(--ln);font-size:13px;color:var(--mu)}
+.mod code em{color:var(--a);font-style:normal}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}
+.box{padding:22px;border:1px solid var(--ln);border-radius:var(--r)}
+.box h3{font-size:20px;margin-bottom:10px}
+.box.y h3{color:var(--g)}.box.n h3{color:var(--a)}
+.box li{margin:6px 0 6px 18px}[dir=rtl] .box li{margin:6px 18px 6px 0}
+.tools{display:flex;flex-wrap:wrap;gap:12px}
+.tl-b{background:none;color:var(--tx);border:1px solid var(--g);padding:9px 16px;border-radius:var(--r);font:14px var(--mo);cursor:pointer}.tl-b:hover{background:var(--g);color:#000}
+#tdlg{max-width:min(92vw,520px)}#tdlg .pv{background:#fff;border-radius:var(--r);padding:10px;margin-bottom:12px}#tdlg img{max-height:230px;object-fit:contain}#tdlg h3{font-size:22px;margin-bottom:8px}#tdlg p{text-align:start;margin:0 0 16px}#tdlg .row{display:flex;gap:10px;flex-wrap:wrap}#tdlg a,#tdlg button{margin:0;padding:9px 18px;font:700 14px var(--mo);border-radius:var(--r);text-decoration:none;cursor:pointer}#tdlg a{background:var(--g);color:#000}#tdlg button{background:none;color:var(--tx);border:1px solid var(--ln)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.filters button{background:none;color:var(--tx);border:1px solid var(--ln);padding:7px 14px;border-radius:var(--r);font:14px var(--mo);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--g);color:#000;border-color:var(--g)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.c{background:var(--bg2);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;padding:0;transition:transform .2s,border-color .2s}
+.c:hover{transform:translateY(-3px);border-color:var(--g)}
+.c img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;background:#fff}
+.c span{display:block;padding:12px 14px;font-size:14px}
+.c small{display:block;color:var(--mu);font-size:12px}
+.c[hidden]{display:none}
+dialog{margin:auto;border:1px solid var(--g);background:var(--bg);color:var(--tx);max-width:min(94vw,1100px);padding:14px;border-radius:8px}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog[open]{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:fd .28s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}}
+@keyframes fd{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:auto}
+dialog p{margin:10px 0;text-align:center}
+dialog button{display:block;margin:auto;background:var(--g);border:0;padding:8px 22px;font:700 14px var(--mo);border-radius:var(--r);cursor:pointer}
+.tl{list-style:none;padding:0;border-inline-start:2px solid var(--ln)}
+.tl li{position:relative;padding:0 0 26px 26px;max-width:68ch}
+[dir=rtl] .tl li{padding:0 26px 26px 0}
+.tl li::before{content:"";position:absolute;inset-inline-start:-7px;top:8px;width:12px;height:12px;background:var(--g);border-radius:50%}
+.tl b{color:var(--a)}
+.links{display:flex;flex-wrap:wrap;gap:16px}
+.links a{padding:16px 26px;border:1px solid var(--g);text-decoration:none;font-weight:700;border-radius:var(--r)}
+.links a:hover{background:var(--g);color:#000}
+footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:13px}
+@media(max-width:700px){nav .lk{display:none}section{padding:64px 5vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<canvas id="rain" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+<a class="logo" href="#top">&gt;_ akram</a>
+<div class="lk"><a href="#story" data-ar="قصتي">Story</a><a href="#mods" data-ar="التعديلات">Mods</a><a href="#proof" data-ar="الشهادات">Certificates</a><a href="#life" data-ar="الأنشطة">Activities</a><a href="#links" data-ar="الروابط">Links</a></div>
+<button id="lang" type="button" aria-label="Switch language">عربي</button>
+</nav>
+<main id="main">
+<section class="hero" id="top">
+<h1>Akram Emad Shweikeh<small data-ar="صانع تعديلات ألعاب. أغيّر ملفات المتغيرات لأرى كيف تتصرف اللعبة بشكل مختلف.">Game modder. I edit variable files to make a game behave differently.</small></h1>
+<div class="term" role="img" aria-label="Terminal intro">
+<div class="tb"><i></i><i></i><b>akram@mods:~</b></div>
+<div id="tout"></div></div>
+<div class="stats" aria-label="Download and volunteering stats">
+<div><strong data-n="15000" data-s="+">15,000+</strong><span data-ar="تنزيل على mod.io">downloads on mod.io</span></div>
+<div><strong data-n="726">726</strong><span data-ar="تنزيلات على Nexus Mods">downloads on Nexus Mods</span></div>
+<div><strong data-n="70">70</strong><span data-ar="ساعة تطوع في 2025–2026">volunteer hours in 2025–2026</span></div>
+<div><strong>2021</strong><span data-ar="عضو في Nexus Mods منذ نوفمبر">member of Nexus Mods since November</span></div>
+</div>
+</section>
+
+<section id="story">
+<h2 data-ar="قصتي">My story</h2>
+<ol class="tl">
+<li><b>2021</b><br><span data-ar="في نوفمبر انضممت إلى Nexus Mods، وهناك بدأت رحلتي مع تعديل الألعاب.">In November I joined Nexus Mods, where my modding journey started.</span></li>
+<li><b data-ar="التعلّم بالتجربة">Learning by trying</b><br><span data-ar="تعلمت تعديل ملفات المتغيرات في Dying Light 2 وDying Light: The Beast باستخدام Notepad++ وأدوات المطوّر المدمجة في Dying Light 2.">I learned to edit variable files in Dying Light 2 and Dying Light: The Beast with Notepad++ and the developer tools built into Dying Light 2.</span></li>
+<li><b data-ar="أفكاري">My ideas</b><br><span data-ar="لا أكتفي بتغيير رقم؛ أبحث عن فكرة جديدة، مثل جعل كل شيء أقوى أو إزالة الرؤية بالأبيض والأسود.">I don't just change a number. I look for a new idea, like making everything hit harder or removing the black and white vision.</span></li>
+<li><b data-ar="اليوم">Today</b><br><span data-ar="أحمل أكثر من 15,000 تنزيل على mod.io و726 على Nexus Mods، وأدرس، وأتطوع، وأشارك في سباقات الجري، وأطوّر مهارات القيادة.">I have over 15,000 downloads on mod.io and 726 on Nexus Mods, I study hard, volunteer, run races and build leadership skills.</span></li>
+</ol>
+</section>
+
+<section id="mods">
+<h2 data-ar="تعديلاتي">My mods</h2>
+<div class="mods">
+<article class="mod"><h3>Hyper Mode</h3>
+<p class="gm" data-ar="اللعبة: Dying Light 2 Stay Human، على mod.io">Game: Dying Light 2 Stay Human, on mod.io</p>
+<p data-ar="يجعل كل شيء مبالغاً فيه، وتصبح قوة الاصطدام أكبر بكثير.">Makes everything exaggerated, with much more powerful impact forces.</p>
+<code><em>made by me:</em> <span data-ar="تعديل ملفات المتغيرات">edits to the game's variable files</span></code><a class="vb" href="https://mod.io/g/dying-light-2/m/hyper-mode" target="_blank" rel="noopener noreferrer" data-ar="عرض على mod.io">View on mod.io</a></article>
+<article class="mod"><h3>Crane's True Vision</h3>
+<p class="gm" data-ar="اللعبة: Dying Light: The Beast، على Nexus Mods">Game: Dying Light: The Beast, on Nexus Mods</p>
+<p data-ar="يزيل الرؤية بالأبيض والأسود عند دخول وضع الوحش (Beast Mode).">Removes the black and white vision while in Beast Mode.</p>
+<code><em>made by me:</em> <span data-ar="تعديل ملفات المتغيرات">edits to the game's variable files</span></code><a class="vb" href="https://www.nexusmods.com/dyinglightthebeast/mods/780" target="_blank" rel="noopener noreferrer" data-ar="عرض على Nexus Mods">View on Nexus Mods</a></article>
+</div>
+<div class="split">
+<div class="box y"><h3 data-ar="ما صنعته أنا">What I made</h3><ul><li data-ar="فكرة كل تعديل وتصميمه">The idea and design of each mod</li><li data-ar="تغييرات ملفات المتغيرات التي تنتج السلوك الجديد">The variable-file changes that create the new behaviour</li><li data-ar="نشر التعديلات على mod.io وNexus Mods">Publishing the mods on mod.io and Nexus Mods</li></ul></div>
+</div>
+<h3 style="margin:38px 0 14px;font-size:22px" data-ar="أدواتي">My toolkit</h3>
+<div class="tools">
+<button type="button" class="tl-b" data-u="https://notepad-plus-plus.org/" data-i="https://notepad-plus-plus.org/assets/images/notepad4ever.png" data-t="Notepad++" data-d="A free source code editor and Notepad replacement for Windows." data-da="محرر شيفرات مجاني وبديل لبرنامج المفكرة على نظام ويندوز.">Notepad++</button>
+<button type="button" class="tl-b" data-u="https://store.steampowered.com/app/2217480/Dying_Light_2_Stay_Human_Developer_Tools/" data-i="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2217480/header.jpg" data-t="Dying Light 2 Stay Human: Developer Tools" data-d="Tools for modding Dying Light 2 Stay Human, available on Steam." data-da="أدوات لتعديل Dying Light 2 Stay Human، متاحة على Steam." data-ar="أدوات المطوّر في Dying Light 2">Dying Light 2 Developer Tools</button>
+</div>
+</section>
+
+<section id="proof">
+<h2 data-ar="الشهادات والإنجازات">Certificates and achievements</h2>
+<div class="filters" id="filters" role="group" aria-label="Filter"></div>
+<div id="grid"></div>
+</section>
+
+<section id="life">
+<h2 data-ar="التطوع والرياضة">Volunteering and running</h2>
+<ol class="tl">
+<li><b data-ar="70 ساعة تطوعية">70 volunteer hours</b><br><span data-ar="شهادة شكر من فريق شكرا للعطاء التطوعي (مايو 2026) عن مبادرات تطوعية خلال العام الأكاديمي 2025–2026.">Appreciation certificate from the Shukra Volunteer Team (May 2026) for volunteer initiatives during the 2025–2026 academic year.</span></li>
+<li><b>7 Feb 2026</b><br><span data-ar="شاركت في حملة تنظيف «زين 3 – بر الوثبة» مع جمعية أصدقاء البيئة الإماراتية، وتعادل 5 ساعات تطوعية.">I took part in the "Zain 3 – Land Cleanup" campaign with the Emirates Environment Friends Society, worth 5 volunteer hours.</span></li>
+<li><b data-ar="خريف 2025">Fall 2025</b><br><span data-ar="أكملت برنامج شبكة قيادة الشباب في جامعة نيويورك أبوظبي.">I completed the NYU Abu Dhabi Youth Leadership Network program.</span></li>
+<li><b data-ar="ماراثون أبوظبي">Abu Dhabi Marathon</b><br><span data-ar="أنهيت سباق 2.5 كم في 13 ديسمبر 2025، وفي 12 ديسمبر 2026 ركضت 5 كم في 47:14.">I finished the 2.5K on 13 December 2025, and on 12 December 2026 I ran the 5 km in 47:14.</span></li>
+</ol>
+</section>
+
+<section id="links">
+<h2 data-ar="تابع تعديلاتي">Find my mods</h2>
+<div class="links"><a href="https://mod.io/u/akrammod/" target="_blank" rel="noopener noreferrer">mod.io / akrammod</a><a href="https://www.nexusmods.com/profile/AkramMod/mods" target="_blank" rel="noopener noreferrer">Nexus Mods / AkramMod</a></div>
+</section>
+</main>
+<footer>© 2026 Akram Emad Shweikeh</footer>
+
+<dialog id="dlg" aria-label="Certificate"><img id="dimg" alt=""><p id="dcap"></p><button type="button" id="dx" data-ar="إغلاق">Close</button></dialog>
+
+<dialog id="tdlg" aria-labelledby="tt"><div class="pv"><img id="ti" alt=""></div><h3 id="tt"></h3><p id="td"></p><div class="row"><a id="tu" target="_blank" rel="noopener noreferrer" data-ar="فتح الموقع">Open website</a><button type="button" id="tx" data-ar="إغلاق">Close</button></div></dialog>
+<script>
+const C=[
+["isa","Academic","ISA Outstanding Achievement Award: Mathematical, Reading and Scientific Literacy","جائزة الإنجاز المتميز في اختبار ISA: الثقافة الرياضية والقرائية والعلمية"],
+["term2","Academic","Certificate of Recognition: A* average, Term 2, 2025–2026","شهادة تقدير: معدل A* في الفصل الثاني 2025–2026"],
+["term1","Academic","Certificate of Achievement: A average, Term 1, 2025–2026","شهادة إنجاز: معدل A في الفصل الأول 2025–2026"],
+["spirit-arabic","Awards","Sheikh Zayed Spirit Award: excellence in the Arabic language","جائزة روح الشيخ زايد: التميز في اللغة العربية"],
+["spirit-story","Awards","Sheikh Zayed Spirit Award: Arabic storytelling and artistic expression","جائزة روح الشيخ زايد: السرد القصصي العربي والتعبير الفني"],
+["nyu","Leadership","NYU Abu Dhabi Youth Leadership Network Certificate, Fall 2025","شهادة شبكة قيادة الشباب، جامعة نيويورك أبوظبي، خريف 2025"],
+["shukra","Volunteering","Shukra Volunteer Team appreciation: 70 volunteer hours","شهادة شكر من فريق شكرا التطوعي: 70 ساعة تطوعية"],
+["env","Volunteering","Emirates Environment Friends Society: Land Cleanup campaign, 7 Feb 2026","جمعية أصدقاء البيئة الإماراتية: حملة تنظيف البر، 7 فبراير 2026"],
+["marathon","Running","ADNOC Abu Dhabi Marathon 2.5K Finisher, 13 Dec 2025","ماراثون أدنوك أبوظبي، سباق 2.5 كم، 13 ديسمبر 2025"],
+["run5k","Running","Abu Dhabi Marathon 5 km result: 47:14, 12 Dec 2026","نتيجة سباق 5 كم في ماراثون أبوظبي: 47:14، 12 ديسمبر 2026"]];
+const CAT={All:"الكل",Academic:"أكاديمي",Awards:"جوائز",Leadership:"قيادة",Volunteering:"تطوع",Running:"جري"};
+let ar=false;
+const $=s=>document.querySelector(s);
+const grid=$("#grid"),fl=$("#filters"),dlg=$("#dlg");
+let cur="All";
+function build(){
+ fl.innerHTML="";grid.innerHTML="";
+ Object.keys(CAT).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=ar?CAT[k]:k;b.setAttribute("aria-pressed",k===cur);b.onclick=()=>{cur=k;build()};fl.appendChild(b)});
+ C.forEach(([f,cat,en,a])=>{
+  if(cur!=="All"&&cat!==cur)return;
+  const b=document.createElement("button");b.type="button";b.className="c";
+  const t=ar?a:en;
+  b.innerHTML=`<img loading="lazy" src="img/${f}.jpg" alt=""><span>${t}<small>${ar?CAT[cat]:cat}</small></span>`;
+  b.setAttribute("aria-label",t);
+  b.onclick=()=>{$("#dimg").src=`img/${f}.jpg`;$("#dimg").alt=t;$("#dcap").textContent=t;dlg.showModal()};
+  grid.appendChild(b)});
+}
+$("#dx").onclick=()=>dlg.close();
+const td=$("#tdlg");
+document.querySelectorAll(".tl-b").forEach(b=>b.onclick=()=>{const d=b.dataset;$("#ti").parentNode.hidden=false;$("#ti").onerror=function(){this.parentNode.hidden=true};$("#ti").src=d.i;$("#ti").alt="";$("#tt").textContent=d.t;$("#td").textContent=ar?d.da:d.d;$("#tu").href=d.u;td.showModal()});
+$("#tx").onclick=()=>td.close();td.addEventListener("click",e=>{if(e.target===td)td.close()});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+const T={en:["whoami","Akram Emad Shweikeh, game modder","ls mods/","Hyper Mode/   Crane's True Vision/","cat toolkit.txt","Notepad++, Dying Light 2 developer tools"],
+ar:["whoami","أكرم عماد شويكه، صانع تعديلات ألعاب","ls mods/","Hyper Mode/   Crane's True Vision/","cat toolkit.txt","Notepad++ وأدوات المطوّر في Dying Light 2"]};
+let run=0;
+async function type(){
+ const id=++run,out=$("#tout");out.innerHTML="";
+ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const L=T[ar?"ar":"en"];
+ for(let i=0;i<L.length;i++){
+  const cmd=i%2===0,d=document.createElement("div");d.className=cmd?"p":"o";
+  out.appendChild(d);d.textContent=cmd?"$ ":"";
+  if(cmd&&!reduce){for(const ch of L[i]){if(id!==run)return;d.textContent+=ch;await new Promise(r=>setTimeout(r,35))}}
+  else d.textContent+=L[i];
+  if(!reduce)await new Promise(r=>setTimeout(r,cmd?180:260));
+ }
+ const c=document.createElement("span");c.className="cur";out.appendChild(c);
+}
+function setLang(a){
+ ar=a;const h=document.documentElement;h.lang=a?"ar":"en";h.dir=a?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=a?e.dataset.ar:e.dataset.en});
+ $("#lang").textContent=a?"English":"عربي";
+ document.title=a?"أكرم عماد شويكه | صانع تعديلات ألعاب":"Akram Emad Shweikeh | Game Modder";
+ build();type();
+}
+$("#lang").onclick=()=>setLang(!ar);
+// count-up
+document.querySelectorAll("[data-n]").forEach(e=>{
+ const n=+e.dataset.n;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ let s=null;const f=t=>{s=s||t;const p=Math.min((t-s)/1200,1);e.textContent=Math.round(n*p).toLocaleString('en')+(e.dataset.s||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+// matrix rain
+(function(){
+ const cv=$("#rain"),x=cv.getContext("2d");
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){cv.style.display="none";return}
+ let w,h,cols,y;const ch="01{}<>/;=$#";
+ function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight;cols=Math.floor(w/16);y=Array(cols).fill(0).map(()=>Math.random()*h/16)}
+ rs();addEventListener("resize",rs);
+ setInterval(()=>{if(document.hidden)return;x.fillStyle="rgba(4,16,20,.12)";x.fillRect(0,0,w,h);x.fillStyle="#39ffb0";x.font="14px monospace";
+  y.forEach((v,i)=>{x.fillText(ch[Math.random()*ch.length|0],i*16,v*16);y[i]=v*16>h&&Math.random()>.975?0:v+1})},60);
+})();
+build();type();
+</script>
+</body>
+</html>
