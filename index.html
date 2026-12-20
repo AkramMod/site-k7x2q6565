@@ -117,7 +117,7 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <div class="tb"><i></i><i></i><b>akram@mods:~</b></div>
 <div id="tout"></div></div>
 <div class="stats" aria-label="Download and volunteering stats">
-<div><strong data-n="15000" data-s="+">15,000+</strong><span data-ar="تنزيل على mod.io">downloads on mod.io</span></div>
+<div><strong id="st-modio" data-n="15000" data-s="+">15,000+</strong><span data-ar="تنزيل على mod.io">downloads on mod.io</span></div>
 <div><strong data-n="726">726</strong><span data-ar="تنزيلات على Nexus Mods">downloads on Nexus Mods</span></div>
 <div><strong data-n="70">70</strong><span data-ar="ساعة تطوع في 2025–2026">volunteer hours in 2025–2026</span></div>
 <div><strong>2021</strong><span data-ar="عضو في Nexus Mods منذ نوفمبر">member of Nexus Mods since November</span></div>
@@ -198,6 +198,9 @@ const C=[
 const CAT={All:"الكل",Academic:"أكاديمي",Awards:"جوائز",Leadership:"قيادة",Volunteering:"تطوع",Running:"جري"};
 let ar=false,LIVE=null;
 function renderLive(){
+ const st=document.getElementById("st-modio");
+ if(st&&LIVE&&LIVE.mods){let t=0,ok=false;for(const k in LIVE.mods){const d=LIVE.mods[k].downloads;if(typeof d==="number"){t+=d;ok=true}}
+  if(ok){st.dataset.n=t;st.dataset.s="";if(st.dataset.done||matchMedia("(prefers-reduced-motion:reduce)").matches)st.textContent=t.toLocaleString("en")}}
  document.querySelectorAll(".live").forEach(el=>{
   const m=LIVE&&LIVE.mods&&LIVE.mods[el.dataset.mod];
   if(!m||typeof m.downloads!=="number"){el.hidden=true;return}
@@ -262,8 +265,8 @@ function setLang(a){
 $("#lang").onclick=()=>setLang(!ar);
 // count-up
 document.querySelectorAll("[data-n]").forEach(e=>{
- const n=+e.dataset.n;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- let s=null;const f=t=>{s=s||t;const p=Math.min((t-s)/1200,1);e.textContent=Math.round(n*p).toLocaleString('en')+(e.dataset.s||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ let s=null;const f=t=>{s=s||t;const p=Math.min((t-s)/1200,1);e.textContent=Math.round(+e.dataset.n*p).toLocaleString('en')+(e.dataset.s||'');if(p<1)requestAnimationFrame(f);else e.dataset.done='1'};requestAnimationFrame(f)});
 // matrix rain
 (function(){
  const cv=$("#rain"),x=cv.getContext("2d");
