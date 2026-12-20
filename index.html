@@ -65,6 +65,9 @@ h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--m
 .mod.soon{border-inline-start-color:var(--mu)}
 .vb::after{content:" \00bb";display:inline-block;animation:nudge 1.2s ease-in-out infinite}
 [dir=rtl] .vb::after{content:" \00ab"}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hc{font-size:14px;color:var(--mu)}
+.hc .mail{color:var(--g)}
 .cta{display:inline-flex;align-items:center;gap:14px;width:max-content;padding:12px 22px;border:1px solid var(--g);border-radius:var(--r);color:var(--g);text-decoration:none;font:700 14px var(--mo);letter-spacing:.14em}
 .cta:hover{background:var(--g);color:#000}
 .dn{display:inline-flex;flex-direction:column;margin-top:-2px}
@@ -81,7 +84,7 @@ h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--m
 .mm.one{grid-template-columns:1fr}
 .gt{position:relative;margin:0;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#000}
 .gt img{display:block;width:100%;height:100%;object-fit:cover}
-.gt .cap{position:absolute;inset-inline-start:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 7px;background:rgba(4,16,20,.35);color:rgba(255,255,255,.72);font:10px/1.3 var(--mo);border-radius:var(--r)}
+.gt .cap{position:absolute;inset-inline-start:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 7px;background:rgba(4,16,20,.1);color:rgba(255,255,255,.5);text-shadow:0 0 3px rgba(0,0,0,.7);font:10px/1.3 var(--mo);border-radius:var(--r)}
 .chev{display:inline-block}
 @media(min-width:900px){.mod{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.mod.soon{grid-template-columns:minmax(0,.6fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.gt{display:none}.mm{grid-template-columns:1fr}}
@@ -159,7 +162,8 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <div><strong data-n="70">70</strong><span data-ar="ساعة تطوع في 2025–2026">volunteer hours in 2025–2026</span></div>
 <div><strong>2021</strong><span data-ar="عضو في Nexus Mods منذ نوفمبر">member of Nexus Mods since November</span></div>
 </div>
-<a class="cta" href="#mods"><span data-ar="شاهد تعديلاتي">SEE MY MODS</span><span class="dn" aria-hidden="true"><i></i><i></i><i></i></span></a>
+<div class="ctas"><a class="cta" href="#mods"><span data-ar="شاهد تعديلاتي">SEE MY MODS</span><span class="dn" aria-hidden="true"><i></i><i></i><i></i></span></a><a class="cta" href="#proof"><span data-ar="شاهد إنجازاتي">SEE MY ACHIEVEMENTS</span><span class="dn" aria-hidden="true"><i></i><i></i><i></i></span></a></div>
+<p class="hc"><span data-ar="للتواصل:">Contact:</span> <a class="mail" href="#"></a></p>
 </section>
 
 <section id="story">
@@ -187,11 +191,12 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <div class="mi"><h3>Crane's True Vision</h3>
 <p class="gm" data-ar="اللعبة: Dying Light: The Beast، على Nexus Mods">Game: Dying Light: The Beast, on Nexus Mods</p>
 <p data-ar="يزيل فلتر الأبيض والأسود خلال وضع الوحش (Beast Mode)">Removes the Black &amp; White Filter during Beast Mode</p>
+<div class="live" data-mod="crane-true-vision" hidden></div>
 <a class="vb" href="https://www.nexusmods.com/dyinglightthebeast/mods/780" target="_blank" rel="noopener noreferrer" data-ar="عرض على Nexus Mods">View on Nexus Mods</a></div></article>
 <article class="mod soon"><div class="mm one"><img class="th" src="enhanced-ragdolls.jpg" alt="Enhanced Ragdolls, an upcoming mod" loading="lazy" width="1000" height="625"></div>
 <div class="mi"><h3>Enhanced Ragdolls</h3>
 <p class="tag" data-ar="قادم قريباً">UPCOMING</p>
-<p data-ar="يطوّر فيزياء الراغدول لتصبح أكثر واقعية وأكثر تأثيراً.">It enhances the physics ragdolls to be more realistic and more impactful.</p></div></article>
+<p data-ar="يطوّر فيزياء الراغدول لتصبح أكثر واقعية وتأثيراً">Enhances the ragdoll physics to be more realistic and impactful</p></div></article>
 </div>
 <div class="split">
 <div class="box y"><h3 data-ar="ما صنعته أنا">What I made</h3><ul><li data-ar="فكرة كل تعديل وتصميمه">The idea and design of each mod</li><li data-ar="تغييرات ملفات المتغيرات التي تنتج السلوك الجديد">The variable-file changes that create the new behaviour</li><li data-ar="نشر التعديلات على mod.io وNexus Mods">Publishing the mods on mod.io and Nexus Mods</li></ul></div>
@@ -220,8 +225,8 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 </section>
 
 <section id="links">
-<h2 data-ar="تابع تعديلاتي">Find my mods</h2>
-<div class="links"><a href="https://mod.io/u/akrammod/" target="_blank" rel="noopener noreferrer">mod.io / akrammod</a><a href="https://www.nexusmods.com/profile/AkramMod/mods" target="_blank" rel="noopener noreferrer">Nexus Mods / AkramMod</a></div>
+<h2 data-ar="التواصل والروابط">Contact and links</h2>
+<div class="links"><a class="mail" href="#"></a><a href="https://mod.io/u/akrammod/" target="_blank" rel="noopener noreferrer">mod.io / akrammod</a><a href="https://www.nexusmods.com/profile/AkramMod/mods" target="_blank" rel="noopener noreferrer">Nexus Mods / AkramMod</a></div>
 </section>
 </main>
 <footer>© 2026 <span data-ar="أكرم عماد شويكة">Akram Emad Shweikeh</span></footer>
@@ -244,7 +249,7 @@ const CAT={All:"الكل",Academic:"أكاديمي",Awards:"جوائز",Leadersh
 let ar=false,LIVE=null;
 function renderLive(){
  const st=document.getElementById("st-modio");
- if(st&&LIVE&&LIVE.mods){let t=0,ok=false;for(const k in LIVE.mods){const d=LIVE.mods[k].downloads;if(typeof d==="number"){t+=d;ok=true}}
+ if(st&&LIVE&&LIVE.mods){let t=0,ok=false;for(const k in LIVE.mods){const mk=LIVE.mods[k],d=mk.downloads;if(typeof d==="number"&&(mk.source||"mod.io")==="mod.io"){t+=d;ok=true}}
   if(ok){st.dataset.n=t;st.dataset.s="";if(st.dataset.done||matchMedia("(prefers-reduced-motion:reduce)").matches)st.textContent=t.toLocaleString("en")}}
  document.querySelectorAll(".live").forEach(el=>{
   const m=LIVE&&LIVE.mods&&LIVE.mods[el.dataset.mod];
@@ -255,7 +260,7 @@ function renderLive(){
   const dot=document.createElement("i"),lb=document.createElement("span");lb.textContent=ar?"متتبع مباشر":"LIVE TRACKER";hd.append(dot,lb);
   const b=document.createElement("b");b.textContent=f(m.downloads);
   const t=document.createElement("span");
-  let x=ar?"تنزيل على mod.io":"downloads on mod.io";
+  const src=m.source||"mod.io";let x=ar?"تنزيل على "+src:"downloads on "+src;
   if(typeof m.today==="number")x+=" · +"+f(m.today)+(ar?" اليوم":" today");
   t.textContent=x;el.append(hd,b,t);
   if(h.length>1){
@@ -284,6 +289,7 @@ function build(){
   grid.appendChild(b)});
 }
 $("#dx").onclick=()=>dlg.close();
+document.querySelectorAll(".mail").forEach(a=>{const e=["akram.shweikeh1","gmail.com"].join("@");a.href="mailto:"+e;a.textContent=e});
 
 
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
