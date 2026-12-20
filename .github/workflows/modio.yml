@@ -15,7 +15,7 @@ jobs:
           MODIO_API_KEY: ${{ secrets.MODIO_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, sys, urllib.request, urllib.parse, datetime
+          import json, os, sys, urllib.request, urllib.error, urllib.parse, datetime
           K = os.environ.get("MODIO_API_KEY", "").strip()
           if not K:
               sys.exit("The MODIO_API_KEY secret is missing")
@@ -23,11 +23,20 @@ jobs:
           def get(path, **q):
               q["api_key"] = K
               u = B + path + "?" + urllib.parse.urlencode(q)
+              req = urllib.request.Request(u, headers={"Accept": "application/json", "User-Agent": "akram-portfolio-stats/1.0 (+https://github.com/AkramMod)"})
               try:
-                  with urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json"}), timeout=30) as r:
+                  with urllib.request.urlopen(req, timeout=30) as r:
                       return json.load(r)
+              except urllib.error.HTTPError as e:
+                  msg = ""
+                  try:
+                      err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
+                      msg = " | mod.io says: %s (ref %s)" % (err.get("message"), err.get("error_ref"))
+                  except Exception:
+                      pass
+                  sys.exit("mod.io request failed: HTTP %s%s" % (e.code, msg))
               except Exception as e:
-                  sys.exit("mod.io request failed: %s %s" % (type(e).__name__, getattr(e, "code", "")))
+                  sys.exit("mod.io request failed: %s" % type(e).__name__)
           MODS = [("dying-light-2", "hyper-mode", "Hyper Mode")]
           try:
               data = json.load(open("modio.json"))
