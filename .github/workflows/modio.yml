@@ -1,4 +1,4 @@
-name: Update mod.io stats
+name: Update download stats
 on:
   schedule:
     - cron: "0 */6 * * *"
@@ -13,31 +13,28 @@ jobs:
       - name: Fetch download counts
         env:
           MODIO_API_KEY: ${{ secrets.MODIO_API_KEY }}
+          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
         run: |
           python3 - <<'PY'
           import json, os, sys, urllib.request, urllib.error, urllib.parse, datetime
-          K = os.environ.get("MODIO_API_KEY", "").strip()
-          if not K:
-              sys.exit("The MODIO_API_KEY secret is missing")
-          B = os.environ.get("MODIO_BASE", "https://api.mod.io/v1")
-          def get(path, **q):
-              q["api_key"] = K
-              u = B + path + "?" + urllib.parse.urlencode(q)
-              req = urllib.request.Request(u, headers={"Accept": "application/json", "User-Agent": "akram-portfolio-stats/1.0 (+https://github.com/AkramMod)"})
+          UA = "akram-portfolio-stats/1.0 (+https://github.com/AkramMod)"
+          def fetch(url, headers=None):
+              h = {"Accept": "application/json", "User-Agent": UA}
+              h.update(headers or {})
               try:
-                  with urllib.request.urlopen(req, timeout=30) as r:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
                       return json.load(r)
               except urllib.error.HTTPError as e:
                   msg = ""
                   try:
-                      err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
-                      msg = " | mod.io says: %s (ref %s)" % (err.get("message"), err.get("error_ref"))
+                      err = json.loads(e.read().decode("utf-8", "replace"))
+                      inner = err.get("error") if isinstance(err.get("error"), dict) else err
+                      msg = " | " + str(inner.get("message"))[:160]
                   except Exception:
                       pass
-                  sys.exit("mod.io request failed: HTTP %s%s" % (e.code, msg))
+                  raise RuntimeError("HTTP %s%s" % (e.code, msg))
               except Exception as e:
-                  sys.exit("mod.io request failed: %s" % type(e).__name__)
-          MODS = [("dying-light-2", "hyper-mode", "Hyper Mode")]
+                  raise RuntimeError(type(e).__name__)
           try:
               data = json.load(open("modio.json"))
           except Exception:
@@ -45,29 +42,60 @@ jobs:
           data.setdefault("mods", {})
           now = datetime.datetime.now(datetime.timezone.utc)
           day = now.strftime("%Y-%m-%d")
-          for g, m, title in MODS:
-              games = get("/games", name_id=g)["data"]
-              if not games:
-                  sys.exit("game not found: " + g)
-              mods = get("/games/%s/mods" % games[0]["id"], name_id=m)["data"]
-              if not mods:
-                  sys.exit("mod not found: " + m)
-              st = mods[0]["stats"]
-              n = int(st["downloads_total"])
-              e = data["mods"].setdefault(m, {"name": title, "history": []})
-              e["name"] = title
-              e["downloads"] = n
-              e["today"] = int(st.get("downloads_today", 0))
+          errors, saved = [], 0
+          def record(slug, title, source, n, today=None):
+              e = data["mods"].setdefault(slug, {"name": title, "history": []})
+              e["name"], e["source"], e["downloads"] = title, source, n
+              if today is None:
+                  e.pop("today", None)
+              else:
+                  e["today"] = today
               h = [x for x in e.get("history", []) if x.get("d") != day]
               h.append({"d": day, "n": n})
               e["history"] = h[-120:]
-          data["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-          json.dump(data, open("modio.json", "w"), indent=1)
-          print("ok", {k: v["downloads"] for k, v in data["mods"].items()})
+          K = os.environ.get("MODIO_API_KEY", "").strip()
+          if K:
+              B = os.environ.get("MODIO_BASE", "https://api.mod.io/v1")
+              def mio(path, **q):
+                  q["api_key"] = K
+                  return fetch(B + path + "?" + urllib.parse.urlencode(q))
+              try:
+                  games = mio("/games", name_id="dying-light-2")["data"]
+                  if not games:
+                      raise RuntimeError("game not found")
+                  mods = mio("/games/%s/mods" % games[0]["id"], name_id="hyper-mode")["data"]
+                  if not mods:
+                      raise RuntimeError("mod not found")
+                  st = mods[0]["stats"]
+                  record("hyper-mode", "Hyper Mode", "mod.io", int(st["downloads_total"]), int(st.get("downloads_today", 0)))
+                  saved += 1
+              except Exception as ex:
+                  errors.append("mod.io: %s" % ex)
+          else:
+              errors.append("MODIO_API_KEY secret is missing")
+          N = os.environ.get("NEXUS_API_KEY", "").strip()
+          if N:
+              NB = os.environ.get("NEXUS_BASE", "https://api.nexusmods.com/v1")
+              try:
+                  d = fetch(NB + "/games/dyinglightthebeast/mods/780.json",
+                            {"apikey": N, "Application-Name": "akram-portfolio", "Application-Version": "1.0"})
+                  record("crane-true-vision", "Crane's True Vision", "Nexus Mods", int(d["mod_downloads"]))
+                  saved += 1
+              except Exception as ex:
+                  errors.append("Nexus Mods: %s" % ex)
+          else:
+              print("NEXUS_API_KEY secret not set, skipping Nexus Mods")
+          if saved:
+              data["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+              json.dump(data, open("modio.json", "w"), indent=1)
+          print("saved", {k: v.get("downloads") for k, v in data["mods"].items()})
+          if errors:
+              sys.exit("PROBLEM: " + " ;; ".join(errors))
           PY
       - name: Save changes
+        if: ${{ always() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add modio.json
-          git diff --cached --quiet || (git commit -m "Update mod.io stats" && git push)
+          git diff --cached --quiet || (git commit -m "Update download stats" && git push)
