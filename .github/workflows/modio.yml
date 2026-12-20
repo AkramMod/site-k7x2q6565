@@ -1,0 +1,64 @@
+name: Update mod.io stats
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch download counts
+        env:
+          MODIO_API_KEY: ${{ secrets.MODIO_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.parse, datetime
+          K = os.environ.get("MODIO_API_KEY", "").strip()
+          if not K:
+              sys.exit("The MODIO_API_KEY secret is missing")
+          B = os.environ.get("MODIO_BASE", "https://api.mod.io/v1")
+          def get(path, **q):
+              q["api_key"] = K
+              u = B + path + "?" + urllib.parse.urlencode(q)
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json"}), timeout=30) as r:
+                      return json.load(r)
+              except Exception as e:
+                  sys.exit("mod.io request failed: %s %s" % (type(e).__name__, getattr(e, "code", "")))
+          MODS = [("dying-light-2", "hyper-mode", "Hyper Mode")]
+          try:
+              data = json.load(open("modio.json"))
+          except Exception:
+              data = {}
+          data.setdefault("mods", {})
+          now = datetime.datetime.now(datetime.timezone.utc)
+          day = now.strftime("%Y-%m-%d")
+          for g, m, title in MODS:
+              games = get("/games", name_id=g)["data"]
+              if not games:
+                  sys.exit("game not found: " + g)
+              mods = get("/games/%s/mods" % games[0]["id"], name_id=m)["data"]
+              if not mods:
+                  sys.exit("mod not found: " + m)
+              st = mods[0]["stats"]
+              n = int(st["downloads_total"])
+              e = data["mods"].setdefault(m, {"name": title, "history": []})
+              e["name"] = title
+              e["downloads"] = n
+              e["today"] = int(st.get("downloads_today", 0))
+              h = [x for x in e.get("history", []) if x.get("d") != day]
+              h.append({"d": day, "n": n})
+              e["history"] = h[-120:]
+          data["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+          json.dump(data, open("modio.json", "w"), indent=1)
+          print("ok", {k: v["downloads"] for k, v in data["mods"].items()})
+          PY
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modio.json
+          git diff --cached --quiet || (git commit -m "Update mod.io stats" && git push)
