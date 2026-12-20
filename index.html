@@ -59,6 +59,28 @@ h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--m
 .live{margin-top:16px;padding:10px 12px;border:1px dashed var(--ln);font-size:13px;color:var(--mu)}
 .live b{color:var(--g);font:700 22px var(--hd);margin-inline-end:8px}
 .live svg{display:block;width:100%;height:34px;margin-top:8px}
+.gifb{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+.gifb .th{margin-bottom:0}
+.pl{position:absolute;top:10px;inset-inline-start:10px;padding:5px 11px;background:rgba(4,16,20,.88);border:1px solid var(--g);color:var(--g);font:700 12px var(--mo);letter-spacing:.12em;border-radius:var(--r)}
+.gifb.on .pl{display:none}
+.chev{display:inline-block;animation:nudge 1s ease-in-out infinite}
+[dir=rtl]{--dir:-1}
+@keyframes nudge{50%{transform:translateX(calc(5px * var(--dir,1)))}}
+.cap{font-size:12px;color:var(--mu);margin:8px 0 18px}
+.gifb+.cap[hidden]{display:none}
+.gifb{margin-bottom:18px}.gifb.on{margin-bottom:0}
+.vb::after{content:" \00bb";display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+[dir=rtl] .vb::after{content:" \00ab"}
+.cta{display:inline-flex;align-items:center;gap:14px;width:max-content;padding:12px 22px;border:1px solid var(--g);border-radius:var(--r);color:var(--g);text-decoration:none;font:700 14px var(--mo);letter-spacing:.14em}
+.cta:hover{background:var(--g);color:#000}
+.dn{display:inline-flex;flex-direction:column;margin-top:-2px}
+.dn i{display:block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;opacity:0;animation:dn 1.4s infinite}
+.dn i:nth-child(2){animation-delay:.2s}.dn i:nth-child(3){animation-delay:.4s}
+@keyframes dn{0%{opacity:0;transform:translateY(-4px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(4px) rotate(45deg)}}
+.live-h{display:flex;align-items:center;gap:8px;font:700 11px var(--mo);letter-spacing:.14em;color:var(--g);margin-bottom:6px}
+.live-h i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:bl 1.2s steps(2) infinite}
+.live-u{margin-top:8px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.dn i{opacity:1}}
 .mod code{display:block;margin-top:16px;padding:10px 12px;background:#020a0d;border:1px dashed var(--ln);font-size:13px;color:var(--mu)}
 .mod code em{color:var(--a);font-style:normal}
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}
@@ -112,7 +134,7 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 </nav>
 <main id="main">
 <section class="hero" id="top">
-<h1>Akram Emad Shweikeh<small data-ar="صانع تعديلات ألعاب. أغيّر ملفات المتغيرات لأرى كيف تتصرف اللعبة بشكل مختلف.">Game modder. I edit variable files to make a game behave differently.</small></h1>
+<h1><span data-ar="أكرم عماد شويكة">Akram Emad Shweikeh</span><small data-ar="صانع تعديلات ألعاب. أغيّر ملفات المتغيرات لأرى كيف تتصرف اللعبة بشكل مختلف.">Game modder. I edit variable files to make a game behave differently.</small></h1>
 <div class="term" role="img" aria-label="Terminal intro">
 <div class="tb"><i></i><i></i><b>akram@mods:~</b></div>
 <div id="tout"></div></div>
@@ -122,27 +144,32 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <div><strong data-n="70">70</strong><span data-ar="ساعة تطوع في 2025–2026">volunteer hours in 2025–2026</span></div>
 <div><strong>2021</strong><span data-ar="عضو في Nexus Mods منذ نوفمبر">member of Nexus Mods since November</span></div>
 </div>
+<a class="cta" href="#mods"><span data-ar="شاهد تعديلاتي">SEE MY MODS</span><span class="dn" aria-hidden="true"><i></i><i></i><i></i></span></a>
 </section>
 
 <section id="story">
 <h2 data-ar="قصتي">My story</h2>
 <ol class="tl">
-<li><b>2021</b><br><span data-ar="في نوفمبر انضممت إلى Nexus Mods، وهناك بدأت رحلتي مع تعديل الألعاب.">In November I joined Nexus Mods, where my modding journey started.</span></li>
-<li><b data-ar="التعلّم بالتجربة">Learning by trying</b><br><span data-ar="تعلمت تعديل ملفات المتغيرات في Dying Light 2 وDying Light: The Beast باستخدام Notepad++ وأدوات المطوّر المدمجة في Dying Light 2.">I learned to edit variable files in Dying Light 2 and Dying Light: The Beast with Notepad++ and the developer tools built into Dying Light 2.</span></li>
-<li><b data-ar="أفكاري">My ideas</b><br><span data-ar="لا أكتفي بتغيير رقم؛ أبحث عن فكرة جديدة، مثل جعل كل شيء أقوى أو إزالة الرؤية بالأبيض والأسود.">I don't just change a number. I look for a new idea, like making everything hit harder or removing the black and white vision.</span></li>
-<li><b data-ar="اليوم">Today</b><br><span data-ar="أحمل أكثر من 15,000 تنزيل على mod.io و726 على Nexus Mods، وأدرس، وأتطوع، وأشارك في سباقات الجري، وأطوّر مهارات القيادة.">I have over 15,000 downloads on mod.io and 726 on Nexus Mods, I study hard, volunteer, run races and build leadership skills.</span></li>
+<li><b>2020</b><br><span data-ar="الحجر الصحي، حاسوب قديم، وألعاب فيديو أكثر من اللازم. اقترح عليّ أبي أن أتعلم البرمجة، وجذبني تطوير الألعاب بلغة بايثون على Codecademy.">Lockdown, an old laptop and too many video games. My dad suggested I learn to code, and Python game development on Codecademy hooked me.</span></li>
+<li><b data-ar="العيب الأول">The first flaw</b><br><span data-ar="في Dying Light 2 كان القتال يبدو بلا وزن. بدل أن أتجاهل ذلك، فتحت ملفات اللعبة وقضيت ساعات من التجربة والخطأ لأعرف الأرقام التي تتحكم في الراغدول والفيزياء والجاذبية وقوة الاصطدام.">In Dying Light 2 the combat felt weightless. Instead of ignoring it, I opened the game files and spent hours of trial and error finding the numbers behind ragdolls, physics, gravity and impact.</span></li>
+<li><b data-ar="عتاد أفضل">Better hardware</b><br><span data-ar="ظل حاسوبي القديم يتباطأ لكنني واصلت. وبعد أن حصلت على حاسوب ألعاب، صقلت تعديل الراغدول وصنعت تعديلاً ثانياً يرفع الفيزياء لتبدو كل ضربة أكثر مبالغة.">My old laptop kept lagging, but I kept going. Once I had a gaming laptop, I polished a ragdoll mod and made a second one that dialed up the physics so every impact felt more exaggerated.</span></li>
+<li><b>Dying Light: The Beast</b><br><span data-ar="كان وضع الوحش يضع فلتراً أبيض وأسود دائماً على الشاشة يخفي نصف رؤيتي ويسلب اللعبة جمالها. فبحثت في الملفات ووجدت المتغيرات التي تتحكم به وغيّرتها كي لا يعيق اللعب.">Beast Mode kept a constant black &amp; white filter over the screen, hiding half my vision and the visuals. So I dug into the files, found the variables that controlled it, and changed it so it no longer gets in the way.</span></li>
+<li><b data-ar="مشاركته">Sharing it</b><br><span data-ar="رفعته على Nexus Mods وصنعت مقطعاً دعائياً يوضح التغيير. لم أتوقع أن تصل تجاربي في غرفتي إلى جمهور عالمي.">I uploaded it to Nexus Mods and edited a trailer to show the change. I never expected my bedroom experiments to reach a global audience.</span></li>
+<li><b data-ar="لماذا أعدّل">Why I mod</b><br><span data-ar="لا أفعل هذا لمطاردة الألقاب، بل لمتعة تحويل الجامد إلى شيء أفضل، ليستمتع به اللاعبون الآخرون أيضاً.">I don't do this to chase titles. I do it for the satisfaction of turning something rigid into something better, so other players get to enjoy it too.</span></li>
 </ol>
 </section>
 
 <section id="mods">
 <h2 data-ar="تعديلاتي">My mods</h2>
 <div class="mods">
-<article class="mod"><img class="th" src="hyper-mode.jpg" alt="Hyper Mode thumbnail" width="1000" height="470"><h3>Hyper Mode</h3>
+<article class="mod"><button type="button" class="gifb" data-gif="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGJ2aWthbHFlNGRnaGJvdzE5amsxd3M4cTBzMDg0M3A5OHF5Yzk4dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/cVAcD8l1zWYJ0QaDDm/giphy.gif" aria-pressed="false" aria-label="Play or stop the game clip"><img class="th" src="hyper-mode.jpg" alt="Hyper Mode thumbnail" width="1000" height="470"><span class="pl"><span class="chev" aria-hidden="true">&raquo;</span> <span data-ar="اضغط للتشغيل">CLICK TO PLAY</span></span></button>
+<p class="cap" hidden data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل. اضغط للإيقاف.">Illustrative game clip, not a recording of the mod. Click to stop.</p><h3>Hyper Mode</h3>
 <p class="gm" data-ar="اللعبة: Dying Light 2 Stay Human، على mod.io">Game: Dying Light 2 Stay Human, on mod.io</p>
 <p data-ar="يجعل كل شيء مبالغاً فيه، وتصبح قوة الاصطدام أكبر بكثير.">Makes everything exaggerated, with much more powerful impact forces.</p>
 <div class="live" data-mod="hyper-mode" hidden></div>
 <a class="vb" href="https://mod.io/g/dying-light-2/m/hyper-mode" target="_blank" rel="noopener noreferrer" data-ar="عرض على mod.io">View on mod.io</a></article>
-<article class="mod"><img class="th" src="beast-vision.jpg" alt="Dying Light: The Beast thumbnail" width="1000" height="563"><h3>Crane's True Vision</h3>
+<article class="mod"><button type="button" class="gifb" data-gif="https://media1.tenor.com/m/Q4ejXg7mAfYAAAAC/the-beast-dying-light.gif" aria-pressed="false" aria-label="Play or stop the game clip"><img class="th" src="beast-vision.jpg" alt="Dying Light: The Beast thumbnail" width="1000" height="563"><span class="pl"><span class="chev" aria-hidden="true">&raquo;</span> <span data-ar="اضغط للتشغيل">CLICK TO PLAY</span></span></button>
+<p class="cap" hidden data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل. اضغط للإيقاف.">Illustrative game clip, not a recording of the mod. Click to stop.</p><h3>Crane's True Vision</h3>
 <p class="gm" data-ar="اللعبة: Dying Light: The Beast، على Nexus Mods">Game: Dying Light: The Beast, on Nexus Mods</p>
 <p data-ar="يزيل فلتر الأبيض والأسود خلال وضع الوحش (Beast Mode)">Removes the Black &amp; White Filter during Beast Mode</p>
 <a class="vb" href="https://www.nexusmods.com/dyinglightthebeast/mods/780" target="_blank" rel="noopener noreferrer" data-ar="عرض على Nexus Mods">View on Nexus Mods</a></article>
@@ -178,7 +205,7 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <div class="links"><a href="https://mod.io/u/akrammod/" target="_blank" rel="noopener noreferrer">mod.io / akrammod</a><a href="https://www.nexusmods.com/profile/AkramMod/mods" target="_blank" rel="noopener noreferrer">Nexus Mods / AkramMod</a></div>
 </section>
 </main>
-<footer>© 2026 Akram Emad Shweikeh</footer>
+<footer>© 2026 <span data-ar="أكرم عماد شويكة">Akram Emad Shweikeh</span></footer>
 
 <dialog id="dlg" aria-label="Certificate"><img id="dimg" alt=""><p id="dcap"></p><button type="button" id="dx" data-ar="إغلاق">Close</button></dialog>
 
@@ -206,16 +233,20 @@ function renderLive(){
   if(!m||typeof m.downloads!=="number"){el.hidden=true;return}
   const f=v=>Number(v).toLocaleString("en"),h=Array.isArray(m.history)?m.history:[];
   el.textContent="";
+  const hd=document.createElement("div");hd.className="live-h";
+  const dot=document.createElement("i"),lb=document.createElement("span");lb.textContent=ar?"متتبع مباشر":"LIVE TRACKER";hd.append(dot,lb);
   const b=document.createElement("b");b.textContent=f(m.downloads);
   const t=document.createElement("span");
   let x=ar?"تنزيل على mod.io":"downloads on mod.io";
-  if(typeof m.today==="number")x+=(ar?" · +":" · +")+f(m.today)+(ar?" اليوم":" today");
-  t.textContent=x;el.append(b,t);
+  if(typeof m.today==="number")x+=" · +"+f(m.today)+(ar?" اليوم":" today");
+  t.textContent=x;el.append(hd,b,t);
   if(h.length>1){
    const v=h.map(p=>p.n),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1;
    const pts=v.map((y,i)=>(i/(v.length-1)*100).toFixed(1)+","+(28-(y-lo)/sp*26).toFixed(1)).join(" ");
    el.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#39ffb0" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>');
   }
+  const d=new Date(LIVE.updated);
+  if(LIVE.updated&&!isNaN(d)){const u=document.createElement("div");u.className="live-u";u.textContent=(ar?"آخر تحديث: ":"Last updated: ")+d.toLocaleString(ar?"ar-u-nu-latn":"en",{dateStyle:"medium",timeStyle:"short"});el.append(u)}
   el.hidden=false});
 }
 fetch("modio.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LIVE=d;renderLive()});
@@ -235,6 +266,11 @@ function build(){
   grid.appendChild(b)});
 }
 $("#dx").onclick=()=>dlg.close();
+document.querySelectorAll(".gifb").forEach(g=>{
+ const im=g.querySelector("img"),still=im.src,cap=g.nextElementSibling;
+ const off=()=>{im.onerror=null;im.src=still;g.setAttribute("aria-pressed","false");g.classList.remove("on");cap.hidden=true};
+ g.onclick=()=>{if(g.classList.contains("on"))return off();
+  im.onerror=off;im.src=g.dataset.gif;g.setAttribute("aria-pressed","true");g.classList.add("on");cap.hidden=false}});
 const td=$("#tdlg");
 document.querySelectorAll(".tl-b").forEach(b=>b.onclick=()=>{const d=b.dataset;$("#ti").parentNode.hidden=false;$("#ti").onerror=function(){this.parentNode.hidden=true};$("#ti").src=d.i;$("#ti").alt="";$("#tt").textContent=d.t;$("#td").textContent=ar?d.da:d.d;$("#tu").href=d.u;td.showModal()});
 $("#tx").onclick=()=>td.close();td.addEventListener("click",e=>{if(e.target===td)td.close()});
@@ -259,7 +295,7 @@ function setLang(a){
  ar=a;const h=document.documentElement;h.lang=a?"ar":"en";h.dir=a?"rtl":"ltr";
  document.querySelectorAll("[data-ar]").forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=a?e.dataset.ar:e.dataset.en});
  $("#lang").textContent=a?"English":"عربي";
- document.title=a?"أكرم عماد شويكه | صانع تعديلات ألعاب":"Akram Emad Shweikeh | Game Modder";
+ document.title=a?"أكرم عماد شويكة | صانع تعديلات ألعاب":"Akram Emad Shweikeh | Game Modder";
  build();type();renderLive();
 }
 $("#lang").onclick=()=>setLang(!ar);
