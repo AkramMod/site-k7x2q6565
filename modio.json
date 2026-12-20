@@ -1,1 +1,16 @@
-{"updated":null,"mods":{}}
+{
+ "updated": "2026-12-20T16:00:09Z",
+ "mods": {
+  "hyper-mode": {
+   "name": "Hyper Mode",
+   "history": [
+    {
+     "d": "2026-12-20",
+     "n": 15531
+    }
+   ],
+   "downloads": 15531,
+   "today": 255
+  }
+ }
+}
