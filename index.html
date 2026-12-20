@@ -202,9 +202,9 @@ function build(){
   if(cur!=="All"&&cat!==cur)return;
   const b=document.createElement("button");b.type="button";b.className="c";
   const t=ar?a:en;
-  b.innerHTML=`<img loading="lazy" src="img/${f}.jpg" alt=""><span>${t}<small>${ar?CAT[cat]:cat}</small></span>`;
+  b.innerHTML=`<img loading="lazy" src="${f}.jpg" alt=""><span>${t}<small>${ar?CAT[cat]:cat}</small></span>`;
   b.setAttribute("aria-label",t);
-  b.onclick=()=>{$("#dimg").src=`img/${f}.jpg`;$("#dimg").alt=t;$("#dcap").textContent=t;dlg.showModal()};
+  b.onclick=()=>{$("#dimg").src=`${f}.jpg`;$("#dimg").alt=t;$("#dcap").textContent=t;dlg.showModal()};
   grid.appendChild(b)});
 }
 $("#dx").onclick=()=>dlg.close();
