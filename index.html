@@ -66,9 +66,11 @@ h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--m
 .chev{display:inline-block;animation:nudge 1s ease-in-out infinite}
 [dir=rtl]{--dir:-1}
 @keyframes nudge{50%{transform:translateX(calc(5px * var(--dir,1)))}}
-.cap{font-size:12px;color:var(--mu);margin:8px 0 18px}
-.gifb+.cap[hidden]{display:none}
-.gifb{margin-bottom:18px}.gifb.on{margin-bottom:0}
+.gifb .cap{display:none;position:absolute;inset-inline-start:8px;bottom:8px;padding:3px 8px;background:rgba(4,16,20,.35);color:rgba(255,255,255,.72);font:11px/1.3 var(--mo);border-radius:var(--r);pointer-events:none;max-width:calc(100% - 16px);text-align:start}
+.gifb.on .cap{display:block}
+.gifb{margin-bottom:18px}
+.tag{display:inline-block;padding:3px 10px;border:1px dashed var(--a);color:var(--a);font:700 11px var(--mo);letter-spacing:.14em;margin-bottom:10px}
+.mod.soon{border-inline-start-color:var(--mu)}
 .vb::after{content:" \00bb";display:inline-block;animation:nudge 1.2s ease-in-out infinite}
 [dir=rtl] .vb::after{content:" \00ab"}
 .cta{display:inline-flex;align-items:center;gap:14px;width:max-content;padding:12px 22px;border:1px solid var(--g);border-radius:var(--r);color:var(--g);text-decoration:none;font:700 14px var(--mo);letter-spacing:.14em}
@@ -152,7 +154,7 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <ol class="tl">
 <li><b>2020</b><br><span data-ar="الحجر الصحي، حاسوب قديم، وألعاب فيديو أكثر من اللازم. اقترح عليّ أبي أن أتعلم البرمجة، وجذبني تطوير الألعاب بلغة بايثون على Codecademy.">Lockdown, an old laptop and too many video games. My dad suggested I learn to code, and Python game development on Codecademy hooked me.</span></li>
 <li><b data-ar="العيب الأول">The first flaw</b><br><span data-ar="في Dying Light 2 كان القتال يبدو بلا وزن. بدل أن أتجاهل ذلك، فتحت ملفات اللعبة وقضيت ساعات من التجربة والخطأ لأعرف الأرقام التي تتحكم في الراغدول والفيزياء والجاذبية وقوة الاصطدام.">In Dying Light 2 the combat felt weightless. Instead of ignoring it, I opened the game files and spent hours of trial and error finding the numbers behind ragdolls, physics, gravity and impact.</span></li>
-<li><b data-ar="عتاد أفضل">Better hardware</b><br><span data-ar="ظل حاسوبي القديم يتباطأ لكنني واصلت. وبعد أن حصلت على حاسوب ألعاب، صقلت تعديل الراغدول وصنعت تعديلاً ثانياً يرفع الفيزياء لتبدو كل ضربة أكثر مبالغة.">My old laptop kept lagging, but I kept going. Once I had a gaming laptop, I polished a ragdoll mod and made a second one that dialed up the physics so every impact felt more exaggerated.</span></li>
+<li><b data-ar="عتاد أفضل">Better hardware</b><br><span data-ar="ظل حاسوبي القديم يتباطأ لكنني واصلت. وبعد أن حصلت على حاسوب ألعاب، عدت إلى Dying Light 2 وصنعت تعديلاً يرفع الفيزياء لتبدو كل ضربة أكثر مبالغة.">My old laptop kept lagging, but I kept going. Once I had a gaming laptop, I went back to Dying Light 2 and made a mod that dialed up the physics so every impact felt more exaggerated.</span></li>
 <li><b>Dying Light: The Beast</b><br><span data-ar="كان وضع الوحش يضع فلتراً أبيض وأسود دائماً على الشاشة يخفي نصف رؤيتي ويسلب اللعبة جمالها. فبحثت في الملفات ووجدت المتغيرات التي تتحكم به وغيّرتها كي لا يعيق اللعب.">Beast Mode kept a constant black &amp; white filter over the screen, hiding half my vision and the visuals. So I dug into the files, found the variables that controlled it, and changed it so it no longer gets in the way.</span></li>
 <li><b data-ar="مشاركته">Sharing it</b><br><span data-ar="رفعته على Nexus Mods وصنعت مقطعاً دعائياً يوضح التغيير. لم أتوقع أن تصل تجاربي في غرفتي إلى جمهور عالمي.">I uploaded it to Nexus Mods and edited a trailer to show the change. I never expected my bedroom experiments to reach a global audience.</span></li>
 <li><b data-ar="لماذا أعدّل">Why I mod</b><br><span data-ar="لا أفعل هذا لمطاردة الألقاب، بل لمتعة تحويل الجامد إلى شيء أفضل، ليستمتع به اللاعبون الآخرون أيضاً.">I don't do this to chase titles. I do it for the satisfaction of turning something rigid into something better, so other players get to enjoy it too.</span></li>
@@ -162,17 +164,18 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <section id="mods">
 <h2 data-ar="تعديلاتي">My mods</h2>
 <div class="mods">
-<article class="mod"><button type="button" class="gifb" data-gif="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGJ2aWthbHFlNGRnaGJvdzE5amsxd3M4cTBzMDg0M3A5OHF5Yzk4dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/cVAcD8l1zWYJ0QaDDm/giphy.gif" aria-pressed="false" aria-label="Play or stop the game clip"><img class="th" src="hyper-mode.jpg" alt="Hyper Mode thumbnail" width="1000" height="470"><span class="pl"><span class="chev" aria-hidden="true">&raquo;</span> <span data-ar="اضغط للتشغيل">CLICK TO PLAY</span></span></button>
-<p class="cap" hidden data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل. اضغط للإيقاف.">Illustrative game clip, not a recording of the mod. Click to stop.</p><h3>Hyper Mode</h3>
+<article class="mod"><button type="button" class="gifb" data-gif="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGJ2aWthbHFlNGRnaGJvdzE5amsxd3M4cTBzMDg0M3A5OHF5Yzk4dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/cVAcD8l1zWYJ0QaDDm/giphy.gif" aria-pressed="false" aria-label="Play or stop the game clip"><img class="th" src="hyper-mode.jpg" alt="Hyper Mode thumbnail" width="1000" height="470"><span class="pl"><span class="chev" aria-hidden="true">&raquo;</span> <span data-ar="اضغط للتشغيل">CLICK TO PLAY</span></span><span class="cap" data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل">Illustrative game clip, not a recording of the mod</span></button><h3>Hyper Mode</h3>
 <p class="gm" data-ar="اللعبة: Dying Light 2 Stay Human، على mod.io">Game: Dying Light 2 Stay Human, on mod.io</p>
 <p data-ar="يجعل كل شيء مبالغاً فيه، وتصبح قوة الاصطدام أكبر بكثير.">Makes everything exaggerated, with much more powerful impact forces.</p>
 <div class="live" data-mod="hyper-mode" hidden></div>
 <a class="vb" href="https://mod.io/g/dying-light-2/m/hyper-mode" target="_blank" rel="noopener noreferrer" data-ar="عرض على mod.io">View on mod.io</a></article>
-<article class="mod"><button type="button" class="gifb" data-gif="https://media1.tenor.com/m/Q4ejXg7mAfYAAAAC/the-beast-dying-light.gif" aria-pressed="false" aria-label="Play or stop the game clip"><img class="th" src="beast-vision.jpg" alt="Dying Light: The Beast thumbnail" width="1000" height="563"><span class="pl"><span class="chev" aria-hidden="true">&raquo;</span> <span data-ar="اضغط للتشغيل">CLICK TO PLAY</span></span></button>
-<p class="cap" hidden data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل. اضغط للإيقاف.">Illustrative game clip, not a recording of the mod. Click to stop.</p><h3>Crane's True Vision</h3>
+<article class="mod"><button type="button" class="gifb" data-gif="https://media1.tenor.com/m/Q4ejXg7mAfYAAAAC/the-beast-dying-light.gif" aria-pressed="false" aria-label="Play or stop the game clip"><img class="th" src="beast-vision.jpg" alt="Dying Light: The Beast thumbnail" width="1000" height="563"><span class="pl"><span class="chev" aria-hidden="true">&raquo;</span> <span data-ar="اضغط للتشغيل">CLICK TO PLAY</span></span><span class="cap" data-ar="مقطع توضيحي من اللعبة وليس تسجيلاً للتعديل">Illustrative game clip, not a recording of the mod</span></button><h3>Crane's True Vision</h3>
 <p class="gm" data-ar="اللعبة: Dying Light: The Beast، على Nexus Mods">Game: Dying Light: The Beast, on Nexus Mods</p>
 <p data-ar="يزيل فلتر الأبيض والأسود خلال وضع الوحش (Beast Mode)">Removes the Black &amp; White Filter during Beast Mode</p>
 <a class="vb" href="https://www.nexusmods.com/dyinglightthebeast/mods/780" target="_blank" rel="noopener noreferrer" data-ar="عرض على Nexus Mods">View on Nexus Mods</a></article>
+<article class="mod soon"><img class="th" src="enhanced-ragdolls.jpg" alt="Enhanced Ragdolls, an upcoming mod" width="1000" height="470" loading="lazy"><h3>Enhanced Ragdolls</h3>
+<p class="tag" data-ar="قادم قريباً">UPCOMING</p>
+<p data-ar="قريباً.">Coming soon.</p></article>
 </div>
 <div class="split">
 <div class="box y"><h3 data-ar="ما صنعته أنا">What I made</h3><ul><li data-ar="فكرة كل تعديل وتصميمه">The idea and design of each mod</li><li data-ar="تغييرات ملفات المتغيرات التي تنتج السلوك الجديد">The variable-file changes that create the new behaviour</li><li data-ar="نشر التعديلات على mod.io وNexus Mods">Publishing the mods on mod.io and Nexus Mods</li></ul></div>
@@ -267,10 +270,10 @@ function build(){
 }
 $("#dx").onclick=()=>dlg.close();
 document.querySelectorAll(".gifb").forEach(g=>{
- const im=g.querySelector("img"),still=im.src,cap=g.nextElementSibling;
- const off=()=>{im.onerror=null;im.src=still;g.setAttribute("aria-pressed","false");g.classList.remove("on");cap.hidden=true};
+ const im=g.querySelector("img"),still=im.src;
+ const off=()=>{im.onerror=null;im.src=still;g.setAttribute("aria-pressed","false");g.classList.remove("on")};
  g.onclick=()=>{if(g.classList.contains("on"))return off();
-  im.onerror=off;im.src=g.dataset.gif;g.setAttribute("aria-pressed","true");g.classList.add("on");cap.hidden=false}});
+  im.onerror=off;im.src=g.dataset.gif;g.setAttribute("aria-pressed","true");g.classList.add("on")}});
 const td=$("#tdlg");
 document.querySelectorAll(".tl-b").forEach(b=>b.onclick=()=>{const d=b.dataset;$("#ti").parentNode.hidden=false;$("#ti").onerror=function(){this.parentNode.hidden=true};$("#ti").src=d.i;$("#ti").alt="";$("#tt").textContent=d.t;$("#td").textContent=ar?d.da:d.d;$("#tu").href=d.u;td.showModal()});
 $("#tx").onclick=()=>td.close();td.addEventListener("click",e=>{if(e.target===td)td.close()});
