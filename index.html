@@ -55,6 +55,10 @@ h1 small{display:block;font:400 clamp(15px,2vw,20px)/1.6 var(--mo);color:var(--m
 .mod h3{font-size:28px;margin-bottom:10px}
 .gm{color:var(--mu);font-size:14px;margin-bottom:10px}
 .vb{display:inline-block;margin-top:18px;padding:9px 18px;border:1px solid var(--g);border-radius:var(--r);text-decoration:none;font-weight:700;font-size:14px}.vb:hover{background:var(--g);color:#000}
+.th{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:var(--r);margin-bottom:18px;border:1px solid var(--ln)}
+.live{margin-top:16px;padding:10px 12px;border:1px dashed var(--ln);font-size:13px;color:var(--mu)}
+.live b{color:var(--g);font:700 22px var(--hd);margin-inline-end:8px}
+.live svg{display:block;width:100%;height:34px;margin-top:8px}
 .mod code{display:block;margin-top:16px;padding:10px 12px;background:#020a0d;border:1px dashed var(--ln);font-size:13px;color:var(--mu)}
 .mod code em{color:var(--a);font-style:normal}
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}
@@ -133,14 +137,15 @@ footer{padding:36px 5vw;border-top:1px solid var(--ln);text-align:center;color:v
 <section id="mods">
 <h2 data-ar="تعديلاتي">My mods</h2>
 <div class="mods">
-<article class="mod"><h3>Hyper Mode</h3>
+<article class="mod"><img class="th" src="hyper-mode.jpg" alt="Hyper Mode thumbnail" width="1000" height="470"><h3>Hyper Mode</h3>
 <p class="gm" data-ar="اللعبة: Dying Light 2 Stay Human، على mod.io">Game: Dying Light 2 Stay Human, on mod.io</p>
 <p data-ar="يجعل كل شيء مبالغاً فيه، وتصبح قوة الاصطدام أكبر بكثير.">Makes everything exaggerated, with much more powerful impact forces.</p>
-<code><em>made by me:</em> <span data-ar="تعديل ملفات المتغيرات">edits to the game's variable files</span></code><a class="vb" href="https://mod.io/g/dying-light-2/m/hyper-mode" target="_blank" rel="noopener noreferrer" data-ar="عرض على mod.io">View on mod.io</a></article>
-<article class="mod"><h3>Crane's True Vision</h3>
+<div class="live" data-mod="hyper-mode" hidden></div>
+<a class="vb" href="https://mod.io/g/dying-light-2/m/hyper-mode" target="_blank" rel="noopener noreferrer" data-ar="عرض على mod.io">View on mod.io</a></article>
+<article class="mod"><img class="th" src="beast-vision.jpg" alt="Dying Light: The Beast thumbnail" width="1000" height="563"><h3>Crane's True Vision</h3>
 <p class="gm" data-ar="اللعبة: Dying Light: The Beast، على Nexus Mods">Game: Dying Light: The Beast, on Nexus Mods</p>
-<p data-ar="يزيل الرؤية بالأبيض والأسود عند دخول وضع الوحش (Beast Mode).">Removes the black and white vision while in Beast Mode.</p>
-<code><em>made by me:</em> <span data-ar="تعديل ملفات المتغيرات">edits to the game's variable files</span></code><a class="vb" href="https://www.nexusmods.com/dyinglightthebeast/mods/780" target="_blank" rel="noopener noreferrer" data-ar="عرض على Nexus Mods">View on Nexus Mods</a></article>
+<p data-ar="يزيل فلتر الأبيض والأسود خلال وضع الوحش (Beast Mode)">Removes the Black &amp; White Filter during Beast Mode</p>
+<a class="vb" href="https://www.nexusmods.com/dyinglightthebeast/mods/780" target="_blank" rel="noopener noreferrer" data-ar="عرض على Nexus Mods">View on Nexus Mods</a></article>
 </div>
 <div class="split">
 <div class="box y"><h3 data-ar="ما صنعته أنا">What I made</h3><ul><li data-ar="فكرة كل تعديل وتصميمه">The idea and design of each mod</li><li data-ar="تغييرات ملفات المتغيرات التي تنتج السلوك الجديد">The variable-file changes that create the new behaviour</li><li data-ar="نشر التعديلات على mod.io وNexus Mods">Publishing the mods on mod.io and Nexus Mods</li></ul></div>
@@ -191,7 +196,26 @@ const C=[
 ["marathon","Running","ADNOC Abu Dhabi Marathon 2.5K Finisher, 13 Dec 2025","ماراثون أدنوك أبوظبي، سباق 2.5 كم، 13 ديسمبر 2025"],
 ["run5k","Running","Abu Dhabi Marathon 5 km result: 47:14, 12 Dec 2026","نتيجة سباق 5 كم في ماراثون أبوظبي: 47:14، 12 ديسمبر 2026"]];
 const CAT={All:"الكل",Academic:"أكاديمي",Awards:"جوائز",Leadership:"قيادة",Volunteering:"تطوع",Running:"جري"};
-let ar=false;
+let ar=false,LIVE=null;
+function renderLive(){
+ document.querySelectorAll(".live").forEach(el=>{
+  const m=LIVE&&LIVE.mods&&LIVE.mods[el.dataset.mod];
+  if(!m||typeof m.downloads!=="number"){el.hidden=true;return}
+  const f=v=>Number(v).toLocaleString("en"),h=Array.isArray(m.history)?m.history:[];
+  el.textContent="";
+  const b=document.createElement("b");b.textContent=f(m.downloads);
+  const t=document.createElement("span");
+  let x=ar?"تنزيل على mod.io":"downloads on mod.io";
+  if(typeof m.today==="number")x+=(ar?" · +":" · +")+f(m.today)+(ar?" اليوم":" today");
+  t.textContent=x;el.append(b,t);
+  if(h.length>1){
+   const v=h.map(p=>p.n),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1;
+   const pts=v.map((y,i)=>(i/(v.length-1)*100).toFixed(1)+","+(28-(y-lo)/sp*26).toFixed(1)).join(" ");
+   el.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#39ffb0" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>');
+  }
+  el.hidden=false});
+}
+fetch("modio.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LIVE=d;renderLive()});
 const $=s=>document.querySelector(s);
 const grid=$("#grid"),fl=$("#filters"),dlg=$("#dlg");
 let cur="All";
@@ -212,8 +236,8 @@ const td=$("#tdlg");
 document.querySelectorAll(".tl-b").forEach(b=>b.onclick=()=>{const d=b.dataset;$("#ti").parentNode.hidden=false;$("#ti").onerror=function(){this.parentNode.hidden=true};$("#ti").src=d.i;$("#ti").alt="";$("#tt").textContent=d.t;$("#td").textContent=ar?d.da:d.d;$("#tu").href=d.u;td.showModal()});
 $("#tx").onclick=()=>td.close();td.addEventListener("click",e=>{if(e.target===td)td.close()});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-const T={en:["whoami","Akram Emad Shweikeh, game modder","ls mods/","Hyper Mode/   Crane's True Vision/","cat toolkit.txt","Notepad++, Dying Light 2 developer tools"],
-ar:["whoami","أكرم عماد شويكه، صانع تعديلات ألعاب","ls mods/","Hyper Mode/   Crane's True Vision/","cat toolkit.txt","Notepad++ وأدوات المطوّر في Dying Light 2"]};
+const T={en:["ls mods/","Hyper Mode/   Crane's True Vision/","cat toolkit.txt","Notepad++, Dying Light 2 developer tools"],
+ar:["ls mods/","Hyper Mode/   Crane's True Vision/","cat toolkit.txt","Notepad++ وأدوات المطوّر في Dying Light 2"]};
 let run=0;
 async function type(){
  const id=++run,out=$("#tout");out.innerHTML="";
@@ -233,7 +257,7 @@ function setLang(a){
  document.querySelectorAll("[data-ar]").forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=a?e.dataset.ar:e.dataset.en});
  $("#lang").textContent=a?"English":"عربي";
  document.title=a?"أكرم عماد شويكه | صانع تعديلات ألعاب":"Akram Emad Shweikeh | Game Modder";
- build();type();
+ build();type();renderLive();
 }
 $("#lang").onclick=()=>setLang(!ar);
 // count-up
