@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:12:20Z",
+ "updated": "2026-12-23T13:17:33Z",
  "mods": {
   "hyper-mode": {
    "name": "Hyper Mode",
@@ -18,11 +18,11 @@
     },
     {
      "d": "2026-12-23",
-     "n": 16168
+     "n": 16195
     }
    ],
-   "downloads": 16168,
-   "today": 167,
+   "downloads": 16195,
+   "today": 139,
    "source": "mod.io"
   },
   "crane-true-vision": {
@@ -42,11 +42,11 @@
     },
     {
      "d": "2026-12-23",
-     "n": 1035
+     "n": 1036
     }
    ],
    "source": "Nexus Mods",
-   "downloads": 1035
+   "downloads": 1036
   }
  }
 }
