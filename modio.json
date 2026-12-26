@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T04:59:09Z",
+ "updated": "2026-12-26T12:36:51Z",
  "mods": {
   "hyper-mode": {
    "name": "Hyper Mode",
@@ -30,10 +30,10 @@
     },
     {
      "d": "2026-12-26",
-     "n": 16520
+     "n": 16542
     }
    ],
-   "downloads": 16520,
+   "downloads": 16542,
    "today": 107,
    "source": "mod.io"
   },
